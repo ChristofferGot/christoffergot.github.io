@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TITAN HOLO</title>
   <meta name="description" content="Never forget the Titan Holo incident. Live Katowice 2014 sticker prices across every market." />
-  <meta name="theme-color" content="#0f0c12" />
+  <meta name="theme-color" content="#08070a" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin />
@@ -24,7 +27,7 @@
       --ice: #7EC8E3;
       --up: #5fd38d;
       --down: #ff7a73;
-      --accent: #5b9bff;           /* swapped per sticker by JS */
+      --accent: #4da8ff;           /* swapped per sticker by JS */
       --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
       --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
@@ -82,10 +85,10 @@
     }
     #pressF:hover { background: rgba(20, 26, 44, .85); border-color: rgba(150, 190, 245, .55); }
     #pressF:active { transform: scale(.98); }
-    .tally { display: flex; align-items: baseline; justify-content: center; gap: 10px; color: var(--muted); font-size: 1rem; }
+    .tally { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 10px; color: var(--muted); font-size: clamp(1rem, 1.9vw, 1.2rem); }
     .tally b {
       font-family: var(--display); font-weight: 800; font-stretch: 85%;
-      font-size: clamp(1.7rem, 3.6vw, 2.3rem); line-height: 1; letter-spacing: -0.02em;
+      font-size: clamp(1.8rem, 3.8vw, 2.5rem); line-height: 1; letter-spacing: -0.02em;
       color: var(--text); font-variant-numeric: tabular-nums; text-shadow: 0 0 24px rgba(224, 70, 63, .5);
     }
     #secretHint { margin-top: 10px; min-height: 1.6em; color: var(--ice); font-style: italic; }
@@ -129,7 +132,7 @@
 
     /* nameplate with the CiggyDogg character sitting behind it */
     .plate {
-      position: relative; justify-self: end; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text);
+      position: relative; justify-self: end; color: var(--text);
       opacity: 0; transition: opacity 1.2s;
     }
     .hero-bar > .plate:not(.visible) { pointer-events: none; }
@@ -137,21 +140,21 @@
     .plate .card {
       position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px;
       padding: 10px 18px; border-radius: 14px; white-space: nowrap;
-      background: rgba(9, 11, 18, .94); border: 1px solid var(--line-2);
-      font-size: .86rem; font-weight: 600; letter-spacing: .01em;
+      background: rgba(9, 11, 18, .94); border: 1px solid var(--line-2); color: var(--text);
+      font: inherit; font-size: .86rem; font-weight: 600; letter-spacing: .01em; cursor: pointer;
       transition: border-color .25s, color .25s;
     }
     .plate .card i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
-    .plate:hover .card, .plate:focus-visible .card { border-color: rgba(224, 70, 63, .6); }
+    .plate .card:hover, .plate .card:focus-visible { border-color: rgba(224, 70, 63, .6); }
     .plate .dog {
-      position: absolute; z-index: 0; right: 18px; bottom: calc(100% - 24px);
-      width: 196px; aspect-ratio: 760 / 598; pointer-events: auto;
+      position: absolute; z-index: 2; right: 18px; bottom: calc(100% - 2px);
+      width: 180px; aspect-ratio: 760 / 598; pointer-events: auto; cursor: default;
       filter: drop-shadow(0 0 7px rgba(255, 255, 255, .32));
     }
     .plate .dog img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .plate .dog .f2 { opacity: 0; }
-    .plate:hover .dog .f1, .plate:focus-visible .dog .f1 { animation: dogA .34s steps(1, end) infinite; }
-    .plate:hover .dog .f2, .plate:focus-visible .dog .f2 { animation: dogB .34s steps(1, end) infinite; }
+    .plate:hover .dog .f1, .plate:focus-within .dog .f1 { animation: dogA .34s steps(1, end) infinite; }
+    .plate:hover .dog .f2, .plate:focus-within .dog .f2 { animation: dogB .34s steps(1, end) infinite; }
     @keyframes dogA { 0% { opacity: 1; } 50% { opacity: 0; } }
     @keyframes dogB { 0% { opacity: 0; } 50% { opacity: 1; } }
 
@@ -204,10 +207,10 @@
     .art img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
     .meta h3 {
       font-family: var(--display); font-weight: 700; font-stretch: 85%;
-      font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: 1.02; letter-spacing: -0.025em; margin: 4px 0 6px;
+      font-size: clamp(1.5rem, 3.4vw, 2.5rem); line-height: 1.04; letter-spacing: -0.025em; margin: 4px 0 6px;
     }
     .meta .sub { color: var(--muted); }
-    .headline { text-align: right; }
+    .headline { text-align: right; max-width: 300px; }
     .headline .big {
       font-family: var(--display); font-weight: 700; font-stretch: 85%;
       font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
@@ -295,6 +298,15 @@
     .note { color: var(--muted); font-size: .84rem; margin-top: 16px; max-width: 80ch; }
     .skeleton { color: var(--muted); padding: 44px 0; text-align: center; }
 
+    @media (max-height: 760px) and (min-width: 761px) { .plate .dog { width: 132px; } }
+    .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px; }
+    .about { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px 48px; padding: 12px 6px 0; }
+    .about h3 { font-family: var(--display); font-weight: 600; font-size: 1rem; margin-bottom: 8px; }
+    .about p { color: var(--muted); font-size: .9rem; line-height: 1.65; max-width: 68ch; }
+    .about p + p { margin-top: 10px; }
+    @media (max-width: 760px) {
+      .about { grid-template-columns: 1fr; }
+    }
     @media (max-width: 760px) {
       .deck { grid-template-columns: 1fr; }
       .nav { display: none; }                      /* swipe or use the rail on phones */
@@ -316,15 +328,15 @@
       .plate .card i { display: none; }
       .hero-tools { gap: 6px; }
       .panel { border-radius: 20px; }
-      .tally { flex-direction: column; align-items: center; gap: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .dot { animation: none; }
       .stage { transition: none; }
-      .plate:hover .dog .f1, .plate:hover .dog .f2, .plate:focus-visible .dog .f1, .plate:focus-visible .dog .f2 { animation: none; }
+      .plate:hover .dog .f1, .plate:hover .dog .f2, .plate:focus-within .dog .f1, .plate:focus-within .dog .f2 { animation: none; }
     }
-  </style>
+      @media (max-width: 760px) { .tally > span:first-child { flex-basis: 100%; text-align: center; } }
+</style>
 </head>
 <body>
 
@@ -333,7 +345,7 @@
     <h1><span><span class="hash">#</span>NeverForget</span><img src="clueless-aware.gif" alt="AWARE" width="64" height="64" decoding="async" /></h1>
     <div class="respect">
       <button id="pressF" type="button">Press <kbd>F</kbd> to pay respects</button>
-      <p class="tally"><b id="fCount">0</b><span id="fLabel">people paid their respects</span></p>
+      <p class="tally"><span>People paid their respects</span><b id="fCount">0</b><span id="fLabel">times</span></p>
     </div>
     <p id="secretHint" aria-live="polite"></p>
   </div>
@@ -355,11 +367,11 @@
     <a class="scroll-cue" href="#market">See today’s prices
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </a>
-    <!-- nameplate. Hover it and the character flips between two frames. Click opens the profile. -->
-    <button id="madeBy" class="plate" type="button" aria-label="Made by CiggyDogg, open profile">
+    <!-- nameplate. Hover the dog or the plate and the character flips between two frames. Only the plate is clickable. -->
+    <div id="madeBy" class="plate">
       <span class="dog" aria-hidden="true"><img class="f1" src="dog-1.webp" alt="" width="760" height="598" decoding="async" /><img class="f2" src="dog-2.webp" alt="" width="760" height="598" decoding="async" /></span>
-      <span class="card"><i></i>made by CiggyDogg</span>
-    </button>
+      <button class="card" id="madeByBtn" type="button" aria-label="Made by CiggyDogg, open profile"><i></i>made by CiggyDogg</button>
+    </div>
   </div>
 </header>
 
@@ -402,10 +414,6 @@
       <div class="chart-bar">
         <div class="controls">
           <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
-          <div class="ranges" id="scales" role="group" aria-label="Price scale">
-            <button class="range" type="button" data-s="lin" aria-pressed="true">Linear</button>
-            <button class="range" type="button" data-s="log" aria-pressed="false">Log</button>
-          </div>
           <div class="ranges" id="smooth" role="group" aria-label="Line detail">
             <button class="range" type="button" data-m="smooth" aria-pressed="true" title="Weekly median, hides one-day spikes">Smooth</button>
             <button class="range" type="button" data-m="raw" aria-pressed="false" title="Every recorded point">Raw</button>
@@ -420,8 +428,16 @@
     </section>
 
     <section class="panel listings" aria-label="Lowest price per market">
-      <h3>Lowest price per market</h3>
-      <p class="sub-h" id="rowsSub">The cheapest offers right now, cheapest first.</p>
+      <div class="list-head">
+        <div>
+          <h3>Lowest price per market</h3>
+          <p class="sub-h" id="rowsSub">The cheapest offers right now, cheapest first.</p>
+        </div>
+        <div class="ranges" id="sortBtns" role="group" aria-label="Sort order">
+          <button class="range" type="button" data-o="asc" aria-pressed="true">Cheapest first</button>
+          <button class="range" type="button" data-o="desc" aria-pressed="false">Priciest first</button>
+        </div>
+      </div>
       <div class="table-scroll">
         <table>
           <thead>
@@ -435,6 +451,18 @@
       </div>
       <button class="more" id="moreRows" type="button" hidden></button>
       <p class="note" id="note"></p>
+    </section>
+
+    <section class="about" aria-label="About this site">
+      <article>
+        <h3>About the data</h3>
+        <p>Prices come from Steam, Skinport and CSFloat, checked once an hour. Most other marketplaces don't offer free public access, so they aren't included. Steam sometimes doesn't respond and rare stickers aren't always listed on every market, so some stickers show gaps or only one line.</p>
+        <p>The long line back to 2014 is the lowest price across all markets, imported from public price history. The line for each market starts in November 2026, when live tracking began, and fills in a little more every hour.</p>
+      </article>
+      <article>
+        <h3>About this site</h3>
+        <p>I own this domain and didn't know what else to do with it, so I made it a place to check the latest prices of the Katowice 2014 stickers, and to pay your respects while you're here.</p>
+      </article>
     </section>
   </div>
 </main>
@@ -460,14 +488,14 @@ const CONFIG = {
    listMul : demo-only multiplier for how many listings exist
    ===================================================================== */
 const ITEMS = [
-  { id: 'titan-holo',  name: 'Titan (Holo)',              mono: 'TI',   kind: 'Holo',  accent: '#5b9bff', base: 105000, listMul: 1, img: 'stickers/titan-holo.png',  hash: 'Sticker | Titan (Holo) | Katowice 2014' },
-  { id: 'ibp-holo',    name: 'iBUYPOWER (Holo)',          mono: 'iBP',  kind: 'Holo',  accent: '#59d98e', base: 90000,  listMul: 1, img: 'stickers/ibp-holo.png',    hash: 'Sticker | iBUYPOWER (Holo) | Katowice 2014' },
-  { id: 'ldlc-holo',   name: 'Team LDLC.com (Holo)',      mono: 'LDLC', kind: 'Holo',  accent: '#ff6f6a', base: 14000,  listMul: 2, img: 'stickers/ldlc-holo.png',   hash: 'Sticker | Team LDLC.com (Holo) | Katowice 2014' },
-  { id: 'ldlc-paper',  name: 'Team LDLC.com',             mono: 'LDLC', kind: 'Paper', accent: '#ff9d8f', base: 900,    listMul: 8, img: 'stickers/ldlc-paper.png',  hash: 'Sticker | Team LDLC.com | Katowice 2014' },
-  { id: 'nip-holo',    name: 'Ninjas in Pyjamas (Holo)',  mono: 'NiP',  kind: 'Holo',  accent: '#ffcf5a', base: 18600,  listMul: 2, img: 'stickers/nip-holo.png',    hash: 'Sticker | Ninjas in Pyjamas (Holo) | Katowice 2014' },
-  { id: 'nip-paper',   name: 'Ninjas in Pyjamas',         mono: 'NiP',  kind: 'Paper', accent: '#ffe08f', base: 1100,   listMul: 8, img: 'stickers/nip-paper.png',   hash: 'Sticker | Ninjas in Pyjamas | Katowice 2014' },
-  { id: 'reason-holo', name: 'Reason Gaming (Holo)',      mono: 'RG',   kind: 'Holo',  accent: '#c58bff', base: 62000,  listMul: 1, img: 'stickers/reason-holo.png', hash: 'Sticker | Reason Gaming (Holo) | Katowice 2014' },
-  { id: 'vox-holo',    name: 'Vox Eminor (Holo)',         mono: 'VE',   kind: 'Holo',  accent: '#ff9e5e', base: 38000,  listMul: 1, img: 'stickers/vox-holo.png',    hash: 'Sticker | Vox Eminor (Holo) | Katowice 2014' },
+  { id: 'titan-holo',  name: 'Titan (Holo)',              mono: 'TI',   kind: 'Holo',  accent: '#4da8ff', base: 105000, listMul: 1, img: 'stickers/titan-holo.png',  hash: 'Sticker | Titan (Holo) | Katowice 2014' },
+  { id: 'ibp-holo',    name: 'iBUYPOWER (Holo)',          mono: 'iBP',  kind: 'Holo',  accent: '#ff4b4b', base: 90000,  listMul: 1, img: 'stickers/ibp-holo.png',    hash: 'Sticker | iBUYPOWER (Holo) | Katowice 2014' },
+  { id: 'ldlc-holo',   name: 'Team LDLC.com (Holo)',      mono: 'LDLC', kind: 'Holo',  accent: '#8a7bff', base: 14000,  listMul: 2, img: 'stickers/ldlc-holo.png',   hash: 'Sticker | Team LDLC.com (Holo) | Katowice 2014' },
+  { id: 'ldlc-paper',  name: 'Team LDLC.com',             mono: 'LDLC', kind: 'Paper', accent: '#4a78ff', base: 900,    listMul: 8, img: 'stickers/ldlc-paper.png',  hash: 'Sticker | Team LDLC.com | Katowice 2014' },
+  { id: 'nip-holo',    name: 'Ninjas in Pyjamas (Holo)',  mono: 'NiP',  kind: 'Holo',  accent: '#d68a64', base: 18600,  listMul: 2, img: 'stickers/nip-holo.png',    hash: 'Sticker | Ninjas in Pyjamas (Holo) | Katowice 2014' },
+  { id: 'nip-paper',   name: 'Ninjas in Pyjamas',         mono: 'NiP',  kind: 'Paper', accent: '#e6b36b', base: 1100,   listMul: 8, img: 'stickers/nip-paper.png',   hash: 'Sticker | Ninjas in Pyjamas | Katowice 2014' },
+  { id: 'reason-holo', name: 'Reason Gaming (Holo)',      mono: 'RG',   kind: 'Holo',  accent: '#ff6a3d', base: 62000,  listMul: 1, img: 'stickers/reason-holo.png', hash: 'Sticker | Reason Gaming (Holo) | Katowice 2014' },
+  { id: 'vox-holo',    name: 'Vox Eminor (Holo)',         mono: 'VE',   kind: 'Holo',  accent: '#ffc233', base: 38000,  listMul: 1, img: 'stickers/vox-holo.png',    hash: 'Sticker | Vox Eminor (Holo) | Katowice 2014' },
 ];
 
 /* =====================================================================
@@ -576,7 +604,7 @@ const RANGES = [
   { id: '30d', label: '30D', ms: 30 * 864e5 }, { id: '90d', label: '90D', ms: 90 * 864e5 },
   { id: '1y', label: '1Y', ms: 365 * 864e5 }, { id: 'all', label: 'All', ms: Infinity },
 ];
-const state = { idx: 0, range: '1y', scale: 'lin', smooth: true, showAll: false, hidden: new Set(), hover: null, cache: {} };
+const state = { idx: 0, range: '1y', scale: 'lin', sort: 'asc', smooth: true, showAll: false, hidden: new Set(), hover: null, cache: {} };
 const cur = () => ITEMS[state.idx];
 const entry = () => state.cache[cur().id];
 const markets = () => entry()?.markets || [];
@@ -735,14 +763,14 @@ function render() {
 
   $('legend').innerHTML = legendHtml();
 
-  const TOP = 5, shown = state.showAll ? sorted : sorted.slice(0, TOP);
-  $('rows').innerHTML = shown.map((m, i) => {
-    const p = lastPx(m), c = change24h(m), diff = (p / lastPx(cheapest) - 1) * 100;
-    return `<tr class="${i === 0 ? 'best' : ''}">
-      <td class="rk">${i + 1}</td>
-      <td><span class="mkt" style="--c:${m.color}"><i></i>${m.name}${i === 0 ? ' <span class="tag">Lowest</span>' : ''}</span></td>
+  const TOP = 5, order = state.sort === 'desc' ? [...sorted].reverse() : sorted, shown = state.showAll ? order : order.slice(0, TOP);
+  $('rows').innerHTML = shown.map(m => {
+    const p = lastPx(m), c = change24h(m), diff = (p / lastPx(cheapest) - 1) * 100, isBest = m === cheapest, rank = sorted.indexOf(m) + 1;
+    return `<tr class="${isBest ? 'best' : ''}">
+      <td class="rk">${rank}</td>
+      <td><span class="mkt" style="--c:${m.color}"><i></i>${m.name}${isBest ? ' <span class="tag">Lowest</span>' : ''}</span></td>
       <td class="num"><b>${usd(p)}</b></td>
-      <td class="num">${i === 0 ? '—' : pct(diff)}</td>
+      <td class="num">${isBest ? '—' : pct(diff)}</td>
       <td class="num ${c >= 0 ? 'up' : 'down'}">${pct(c)}</td>
       <td class="num">${m.count ?? '—'}</td>
       <td class="num"><a class="buy" href="${m.url}" target="_blank" rel="noopener noreferrer">View listing</a></td>
@@ -752,7 +780,8 @@ function render() {
   const more = $('moreRows'), extra = sorted.length - TOP;
   more.hidden = extra <= 0;
   more.textContent = state.showAll ? 'Show top 5 only' : `Show ${extra} more market${extra === 1 ? '' : 's'}`;
-  $('rowsSub').textContent = sorted.length > TOP && !state.showAll ? `The ${TOP} cheapest of ${sorted.length} markets, cheapest first.` : 'Every tracked market, cheapest first.';
+  const word = state.sort === 'desc' ? 'priciest' : 'cheapest';
+  $('rowsSub').textContent = sorted.length > TOP && !state.showAll ? `The ${TOP} ${word} of ${sorted.length} markets, ${word} first.` : `Every tracked market, ${word} first.`;
 
   $('note').textContent = e.demo
     ? 'Prices on this page are generated sample data. Set CONFIG.source to "file" in the page source to show real prices.'
@@ -766,17 +795,17 @@ $('legend').addEventListener('click', e => {
   render();
 });
 $('ranges').innerHTML = RANGES.map(r => `<button class="range" type="button" data-r="${r.id}" aria-pressed="${r.id === state.range}">${r.label}</button>`).join('');
+$('sortBtns').addEventListener('click', e => {
+  const b = e.target.closest('[data-o]'); if (!b) return;
+  state.sort = b.dataset.o;
+  document.querySelectorAll('#sortBtns .range').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === state.sort));
+  render();
+});
 $('moreRows').addEventListener('click', () => { state.showAll = !state.showAll; render(); });
 $('smooth').addEventListener('click', e => {
   const b = e.target.closest('[data-m]'); if (!b) return;
   state.smooth = b.dataset.m === 'smooth';
   document.querySelectorAll('#smooth .range').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === (state.smooth ? 'smooth' : 'raw')));
-  drawChart();
-});
-$('scales').addEventListener('click', e => {
-  const b = e.target.closest('[data-s]'); if (!b) return;
-  state.scale = b.dataset.s;
-  document.querySelectorAll('#scales .range').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === state.scale));
   drawChart();
 });
 $('ranges').addEventListener('click', e => {
@@ -1057,7 +1086,7 @@ function showPlusOne(x, y) {
 }
 const updateFCountDisplay = () => {
   $('fCount').textContent = respectCount.toLocaleString();
-  $('fLabel').textContent = respectCount === 1 ? 'person paid their respects' : 'people paid their respects';
+  $('fLabel').textContent = respectCount === 1 ? 'time' : 'times';
 };
 const showHint = t => { $('secretHint').textContent = t; };
 const repeatEmoji = (e, n) => Array(n).fill(e).join(' ');
@@ -1097,7 +1126,7 @@ document.addEventListener('keydown', e => {
     updateRespect(r.left + r.width / 2, r.top + r.height / 2);
   }
 });
-$('madeBy').addEventListener('click', () => window.open("https://guns.lol/ciggydogg", "_blank", "noopener"));
+$('madeByBtn').addEventListener('click', () => window.open("https://guns.lol/ciggydogg", "_blank", "noopener"));
 setTimeout(() => $('madeBy').classList.add('visible'), 6000);
 fetchInitialCount();
 
@@ -1109,10 +1138,10 @@ function measure() { const r = hero.getBoundingClientRect(); heroW = Math.round(
 function buildWalls() {
   M.World.remove(world, walls);
   walls = [
-    M.Bodies.rectangle(heroW / 2, heroH + 50, heroW + 400, 100, { isStatic: true }),
-    M.Bodies.rectangle(-50, heroH / 2, 100, heroH * 3, { isStatic: true }),
-    M.Bodies.rectangle(heroW + 50, heroH / 2, 100, heroH * 3, { isStatic: true }),
-    M.Bodies.rectangle(heroW / 2, -600, heroW + 400, 100, { isStatic: true }),
+    M.Bodies.rectangle(heroW / 2, heroH + 50, heroW + 400, 100, { isStatic: true, render: { visible: false } }),
+    M.Bodies.rectangle(-50, heroH / 2, 100, heroH * 3, { isStatic: true, render: { visible: false } }),
+    M.Bodies.rectangle(heroW + 50, heroH / 2, 100, heroH * 3, { isStatic: true, render: { visible: false } }),
+    M.Bodies.rectangle(heroW / 2, -600, heroW + 400, 100, { isStatic: true, render: { visible: false } }),
   ];
   M.World.add(world, walls);
 }
