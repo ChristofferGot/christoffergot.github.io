@@ -6,9 +6,9 @@
   <title>TITAN HOLO</title>
   <meta name="description" content="Never forget the Titan Holo incident. Live Katowice 2014 sticker prices across every market." />
   <meta name="theme-color" content="#08070a" />
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin />
@@ -114,6 +114,8 @@
       pointer-events: none;
     }
     .hero-bar > * { pointer-events: auto; }
+    /* while a ball is being dragged, the buttons and the dog ignore the cursor so nothing interrupts the drag */
+    .hero.dragging .hero-bar, .hero.dragging .hero-bar * { pointer-events: none !important; }
     .hero-tools { display: flex; gap: 8px; justify-self: start; }
     .ghost {
       background: rgba(10, 13, 22, .72); border: 1px solid var(--line-2); border-radius: 12px;
@@ -1208,6 +1210,7 @@ function setRunning(on) {
   if (on) { M.Render.run(render_); M.Runner.run(runner, engine); }
   else { M.Render.stop(render_); M.Runner.stop(runner); }
 }
+let specialDone = false;
 async function startPhysics() {
   M = Matter; measure();
   engine = M.Engine.create(); world = engine.world; engine.gravity.y = 1;
@@ -1221,11 +1224,18 @@ async function startPhysics() {
   el.removeEventListener('touchmove', mouse.mousemove);
   el.removeEventListener('touchstart', mouse.mousedown);
   el.removeEventListener('touchend', mouse.mouseup);
+  // follow the cursor on the whole window, so passing over a button never cuts the drag off
+  el.removeEventListener('mousemove', mouse.mousemove);
+  el.removeEventListener('mouseup', mouse.mouseup);
+  window.addEventListener('mousemove', mouse.mousemove);
+  window.addEventListener('mouseup', mouse.mouseup);
   const mc = M.MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2, render: { visible: false } } });
   M.World.add(world, mc);
 
   M.Events.on(mc, "startdrag", e => {
-    const body = e.body; if (!body || !body.isSpecial) return;
+    hero.classList.add('dragging');
+    const body = e.body; if (!body || !body.isSpecial || specialDone) return;
+    specialDone = true;                                  // sound + swap only on the first grab
     const s = audio("Quick Fart.mp3"); s.currentTime = 0; s.play().catch(() => {});
     loadImage(specialNewImage).then(im => {
       if (im && body.render.sprite) {
@@ -1234,6 +1244,8 @@ async function startPhysics() {
       }
     });
   });
+  M.Events.on(mc, 'enddrag', () => hero.classList.remove('dragging'));
+  window.addEventListener('mouseup', () => hero.classList.remove('dragging'));
   M.Events.on(render_, 'afterRender', () => drawTrails(render_.context));
 
   await initBalls();
